@@ -1,0 +1,274 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 10;
+  background-color: transparent;
+}
+
+.videoContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.videoElement {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.backgroundVideo {
+  filter: blur(40px);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.foregroundVideo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.gradientTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gradientBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.6) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.canvasContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shatterCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;           /* above video (z2) & gradients (z3), below text (z5) */
+  pointer-events: none;
+  opacity: 0;           /* shown imperatively by VideoShatter handle */
+  display: block;
+}
+
+.contentLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.controlsContainer {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  z-index: 6;
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: all;
+}
+
+.controlsContainer.visible {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .controlsContainer {
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    justify-content: center;
+  }
+}
+
+.glassButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #fff;
+  font-size: 20px;
+}
+
+.glassButton:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.08);
+}
+
+.glassButton:active {
+  transform: scale(0.95);
+}
+
+.soundBadge {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  z-index: 6;
+  padding: 12px 16px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.soundBadge.visible {
+  animation: badgeEntry 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    badgePulse 2s ease-in-out 0.4s infinite;
+}
+
+@keyframes badgeEntry {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .soundBadge {
+    top: 24px;
+    right: 24px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .controlsContainer {
+    gap: 12px;
+  }
+
+  .glassButton {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: all;
+}
+
+.scrollIndicator.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scrollLabel {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.scrollLine {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.4);
+  transform-origin: center;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.5);
+  }
+}
+
+@media (max-width: 768px) {
+  .scrollIndicator {
+    bottom: 24px;
+  }
+
+  .scrollLabel {
+    font-size: 10px;
+  }
+}
+
