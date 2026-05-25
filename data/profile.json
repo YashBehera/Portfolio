@@ -1,0 +1,101 @@
+{
+  "name": {
+    "first": "Yash",
+    "last": "Behera",
+    "full": "Yash Behera"
+  },
+  "email": "yashbehera25@gmail.com",
+  "phone": "+91-9777653495",
+  "tagline": "Building scalable digital experiences & AI systems.",
+  "description": "Software Engineer, Web Developer, and AI enthusiast.",
+  "roles": {
+    "short": "Software Engineer",
+    "detailed": "Full-Stack Engineer · AI Systems · Cloud"
+  },
+  "location": {
+    "based": "India",
+    "availability": "Worldwide"
+  },
+  "available": true,
+  "bio": "I am a B.Tech IT student at Vellore Institute of Technology with a passion for full-stack development, AI/Computer Vision, and scalable system design. I specialize in building efficient, production-ready web applications using modern technologies like React, Next.js, Node.js, and Spring Boot.",
+  "stats": [
+    { "value": "9.5", "label": "CGPA" },
+    { "value": "10+", "label": "Projects" },
+    { "value": "1", "label": "Internships" }
+  ],
+  "skills": [
+    "Full Stack Engineer",
+    "Spring Boot",
+    "MERN Stack",
+    "React & Next.js",
+    "C/C++ & Java",
+    "AI / OpenCV",
+    "Generative AI",
+    "Docker & K8s",
+    "AWS & Cloud"
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "role": "Project Intern",
+      "company": "Hindustan Petroleum Corporation Limited",
+      "companyShort": "HPCL",
+      "type": "Internship",
+      "location": "India",
+      "period": "Jun 2025",
+      "periodEnd": "Jul 2025",
+      "bullets": [
+        "Architected an automated document verification system utilizing computer vision.",
+        "Increased document processing speed by significantly reducing manual verification time."
+      ],
+      "desc": "Built an automated document verification system using computer vision.",
+      "tech": ["Python", "OpenCV", "AI"]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Eventi.com",
+      "subtitle": "Web Application",
+      "type": "Full-Stack",
+      "link": "#",
+      "image": "/assets/placeholder-project.jpg",
+      "tech": ["React", "Spring Boot", "MySQL", "Tailwind CSS"],
+      "desc": "A comprehensive event management platform connecting organizers with attendees, built with React and Spring Boot. Features include secure authentication and real-time dashboard analytics."
+    },
+    {
+      "id": 2,
+      "title": "Eye for Blinds",
+      "subtitle": "Assistive App",
+      "type": "Mobile/AI",
+      "link": "#",
+      "image": "/assets/placeholder-project.jpg",
+      "tech": ["Python", "OpenCV", "Deep Learning", "TTS"],
+      "desc": "An assistive application leveraging computer vision and deep learning to identify objects and read text for visually impaired users, utilizing Text-to-Speech feedback."
+    },
+    {
+      "id": 3,
+      "title": "Hand Gesture Recognition",
+      "subtitle": "Computer Vision",
+      "type": "AI",
+      "link": "#",
+      "image": "/assets/placeholder-project.jpg",
+      "tech": ["Python", "OpenCV", "MediaPipe"],
+      "desc": "A real-time hand gesture recognition system designed to control digital interfaces effortlessly using MediaPipe."
+    }
+  ],
+  "publications": [
+    {
+      "id": 1,
+      "title": "Bachelor of Technology in Information Technology",
+      "platform": "Vellore Institute of Technology",
+      "year": "2022 - 2026",
+      "link": "#",
+      "desc": "Current CGPA: 9.5/10. Core Coursework: Data Structures & Algorithms, Database Management Systems, Computer Networks, Operating Systems, Web Development, Object-Oriented Programming."
+    }
+  ],
+  "socials": [
+    { "label": "GitHub", "href": "https://github.com/saratbehera" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/yash-behera/" }
+  ]
+}

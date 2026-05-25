@@ -1,6 +1,19 @@
 import type { Metadata } from "next";
+import { Dancing_Script, Baloo_2 } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
+
+const dancing = Dancing_Script({
+  variable: "--font-dancing",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+const baloo = Baloo_2({
+  variable: "--font-baloo",
+  subsets: ["latin"],
+  weight: ["400", "600", "800"],
+});
 
 export const metadata: Metadata = {
   title: "Yash Sharma - Portfolio",
@@ -13,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${dancing.variable} ${baloo.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script dangerouslySetInnerHTML={{
@@ -86,7 +99,7 @@ export default function RootLayout({
           })();
         `}} />
       </head>
-      <body>
+      <body className={`${dancing.variable} ${baloo.variable}`}>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

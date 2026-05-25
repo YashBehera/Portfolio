@@ -1,6 +1,7 @@
+// @ts-nocheck
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const InfiniteMarquee = ({

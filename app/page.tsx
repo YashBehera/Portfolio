@@ -1,109 +1,189 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 import { VideoIntro } from "@/components/Hero/VideoIntro";
-import { ResumeSection } from "@/components/Resume/ResumeSection";
-import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
+import Navbar from "@/components/ui/Navbar";
+import HeroSection from "@/components/sections/HeroSection";
+import AboutSection from "@/components/sections/AboutSection";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import WorkExperienceSection from "@/components/sections/WorkExperienceSection";
+import PublicationsFooterSection from "@/components/sections/PublicationsFooterSection";
+import profile from "@/data/profile.json";
+
+// Snap: 0=video 1=hero 2=about 3..4=projects 5=work-exp 6=publications 7=footer (mobile: 6=publications 7=footer)
+const PROJECT_SLIDES = profile.projects.length;
+const TOTAL          = 7 + PROJECT_SLIDES; // e.g. 7 + 2 = 9
 
 export default function Home() {
+  const mainRef        = useRef<HTMLDivElement>(null)
+  const idxRef         = useRef(0)
+  const busyRef        = useRef(false)
+  const tweenRef       = useRef<gsap.core.Tween | null>(null)
+  const loopOverlayRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = mainRef.current
+    if (!el) return
+
+    // Fade to black → instant scrollTop jump → fade in
+    // Used whenever we loop footer → first section
+    function fadeLoop(targetScrollTop: number, targetIdx: number) {
+      busyRef.current = true
+      tweenRef.current?.kill()
+      if (loopOverlayRef.current) {
+        gsap.to(loopOverlayRef.current, {
+          opacity: 1,
+          duration: 0.55,
+          ease: 'power2.in',
+          onComplete: () => {
+            if (el) el.scrollTop    = targetScrollTop
+            idxRef.current  = targetIdx
+            if (loopOverlayRef.current) {
+              gsap.to(loopOverlayRef.current, {
+                opacity: 0,
+                duration: 0.7,
+                ease: 'power2.out',
+                delay: 0.05,
+                onComplete: () => {
+                  setTimeout(() => { busyRef.current = false }, 300)
+                },
+              })
+            }
+          },
+        })
+      }
+    }
+
+    function goTo(idx: number) {
+      // Wrap-around
+      if (idx >= TOTAL) idx = 0
+      if (idx < 0)      idx = TOTAL - 1
+
+      if (idx === idxRef.current || busyRef.current) return
+
+      // Footer → top: fade-cut instead of scrolling back through all sections
+      if (idxRef.current === TOTAL - 1 && idx === 0) {
+        fadeLoop(0, 0)
+        return
+      }
+
+      // Top → footer: fade-cut instead of scrolling forward through all sections
+      if (idxRef.current === 0 && idx === TOTAL - 1) {
+        fadeLoop((TOTAL - 1) * window.innerHeight, TOTAL - 1)
+        return
+      }
+
+      // Extremely slow scroll for the shatter particle effect (Hero <-> Next Section)
+      const isHeroTransition = (idxRef.current === 0 && idx === 1) || (idxRef.current === 1 && idx === 0)
+      const animDuration = isHeroTransition ? 3.0 : 1.0
+      const animEase = isHeroTransition ? 'power1.inOut' : 'power3.inOut'
+
+      idxRef.current = idx
+      busyRef.current = true
+      tweenRef.current?.kill()
+      tweenRef.current = gsap.to(el, {
+        scrollTop: idx * window.innerHeight,
+        duration: animDuration,
+        ease: animEase,
+        onComplete: () => { setTimeout(() => { busyRef.current = false }, 600) },
+      })
+    }
+
+    function onWheel(e: WheelEvent) {
+      e.preventDefault()
+      if (busyRef.current) return
+      goTo(idxRef.current + (e.deltaY > 0 ? 1 : -1))
+    }
+
+    let touchY = 0
+    function onTouchStart(e: TouchEvent) { touchY = e.touches[0].clientY }
+    function onTouchEnd(e: TouchEvent) {
+      const dy = touchY - e.changedTouches[0].clientY
+      if (Math.abs(dy) < 40 || busyRef.current) return
+      goTo(idxRef.current + (dy > 0 ? 1 : -1))
+    }
+
+    function onScroll() {
+      if (el) idxRef.current = Math.round(el.scrollTop / window.innerHeight)
+    }
+
+    // Footer video ends → same fade-cut loop back to top
+    function onFooterLoop() {
+      if (busyRef.current) return
+      fadeLoop(0, 0)
+    }
+
+    const isMobile = window.matchMedia('(max-width: 767px)').matches
+
+    el.addEventListener('wheel',  onWheel,  { passive: false })
+    el.addEventListener('scroll', onScroll, { passive: true  })
+
+    let mTouchY = 0
+    function onMobileTouchStart(e: TouchEvent) { mTouchY = e.touches[0].clientY }
+    function onMobileTouchEnd(e: TouchEvent) {
+      const dy = mTouchY - e.changedTouches[0].clientY
+      if (Math.abs(dy) < 40) return
+      if (el) {
+        const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 8
+        const atTop    = el.scrollTop < 8
+        if (dy > 0 && atBottom) fadeLoop(0, 0)
+        if (dy < 0 && atTop)    fadeLoop(el.scrollHeight - el.clientHeight, TOTAL - 1)
+      }
+    }
+
+    if (!isMobile) {
+      el.addEventListener('touchstart', onTouchStart, { passive: true })
+      el.addEventListener('touchend',   onTouchEnd,   { passive: true })
+    } else {
+      el.addEventListener('touchstart', onMobileTouchStart, { passive: true })
+      el.addEventListener('touchend',   onMobileTouchEnd,   { passive: true })
+    }
+    window.addEventListener('footer-loop-back', onFooterLoop)
+
+    return () => {
+      el.removeEventListener('wheel',  onWheel)
+      el.removeEventListener('scroll', onScroll)
+      if (!isMobile) {
+        el.removeEventListener('touchstart', onTouchStart)
+        el.removeEventListener('touchend',   onTouchEnd)
+      } else {
+        el.removeEventListener('touchstart', onMobileTouchStart)
+        el.removeEventListener('touchend',   onMobileTouchEnd)
+      }
+      window.removeEventListener('footer-loop-back', onFooterLoop)
+      tweenRef.current?.kill()
+    }
+  }, [])
+
   return (
-    <main style={{ width: "100%", overflowX: "clip" }}>
-      {/*
-        ── Shatter zone ─────────────────────────────────────────────────────────
-        The VideoIntro is fixed in the background (z-index: 0).
-        A 150vh spacer allows the user to scroll down and trigger the shatter effect.
-        As the user scrolls past 150vh, the About section slides up over the video.
-      */}
-      <div style={{ position: "relative", zIndex: 20 }}>
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100vh",
-            zIndex: 20,
-          }}
-        >
-          <VideoIntro
-            videoSource="/assets/videos/hero-video.mp4"
-            tagline="Full Stack Developer"
-            firstName="YASH"
-            lastName="BEHERA"
-            subtitle="Building beautiful, performant web experiences with modern technologies"
-          />
-        </div>
-        
-      </div> {/* <-- Closing the VideoIntro relative wrapper! */}
-
-      {/* Spacer to allow the fixed hero to shatter before the resume slides up over it. 
-          The shatter effect completes at 150vh, so we start the resume here. */}
-      <div style={{ paddingTop: "130vh", position: "relative", zIndex: 10 }}>
-        <ResumeSection />
-      </div>
-
-    {/* Tech Stack Section */}
-      <section className="relative min-h-[50vh] flex flex-col items-center justify-center py-20 bg-gradient-to-br from-[#0f0f0f] to-[#1a1a1a] z-[1]">
-        <div className="max-w-7xl w-full mx-auto px-4">
-          <div className="mb-12 text-center">
-            <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-[#FF6B35] to-[#FFFACD] bg-clip-text text-transparent inline-block">
-              Technology Stack
-            </h2>
-          </div>
-
-          <div className="relative flex flex-col items-center justify-center overflow-hidden w-full">
-            <InfiniteMarquee 
-              items={[
-                { name: "React 18+" },
-                { name: "Next.js 14" },
-                { name: "Node.js" },
-                { name: "Express" },
-                { name: "MongoDB" },
-                { name: "Three.js" },
-                { name: "Framer Motion" },
-                { name: "Tailwind CSS" },
-                { name: "TypeScript" },
-                { name: "Spring Boot" },
-              ]} 
-              speed="normal" 
-            />
-            <InfiniteMarquee 
-              items={[
-                { name: "Docker" },
-                { name: "AWS" },
-                { name: "Kubernetes" },
-                { name: "WebSockets" },
-                { name: "OpenAI API" },
-                { name: "YOLO" },
-                { name: "OpenCV" },
-                { name: "Firebase" },
-                { name: "MySQL" },
-                { name: "Solidity" },
-              ]} 
-              direction="right"
-              speed="normal" 
-              className="mt-4"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer
+    <>
+      <div
+        ref={loopOverlayRef}
         style={{
-          padding: "40px",
-          background: "#000",
-          borderTop: "1px solid rgba(255, 107, 53, 0.2)",
-          textAlign: "center",
-          color: "rgba(255, 255, 255, 0.6)",
-          position: "relative",
-          zIndex: 1,
+          position: 'fixed',
+          inset: 0,
+          background: '#000',
+          zIndex: 9999,
+          opacity: 0,
+          pointerEvents: 'none',
         }}
-      >
-        <p>© 2024 Yash Sharma. All rights reserved.</p>
-        <p style={{ marginTop: "12px", fontSize: "14px" }}>
-          Built with React, Next.js, Three.js, and GSAP
-        </p>
-      </footer>
-    </main>
+      />
+      <Navbar />
+      <main ref={mainRef} style={{ height: '100vh', overflowY: 'scroll', overscrollBehavior: 'none' }}>
+        <div>
+          {/* Index 0 is just the fixed video + a 100vh spacer */}
+          <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100vh', zIndex: 0 }}>
+            <VideoIntro />
+          </div>
+          <div style={{ height: '100vh' }}></div>
+          <HeroSection />
+          <AboutSection />
+          <ProjectsSection />
+          <WorkExperienceSection />
+          <PublicationsFooterSection />
+        </div>
+      </main>
+    </>
   );
 }

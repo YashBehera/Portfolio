@@ -150,11 +150,10 @@ export const VideoIntro: React.FC<VideoIntroProps> = ({
 
     const handleScroll = () => {
       if (!heroRef.current) return;
-      const scrollTop = window.scrollY;
-      // We scale the progress over 2.5 * window.innerHeight so that p reaches 1.0
-      // slightly before the wrapper ends. This ensures the particles fade out
-      // exactly as the next section is sliding up to cover them.
-      const p = Math.max(0, Math.min(1, scrollTop / (window.innerHeight * 2.5)));
+      const mainEl = document.querySelector('main');
+      const scrollTop = mainEl ? mainEl.scrollTop : 0;
+      // Scale progress over 1 window.innerHeight so shatter completes perfectly when snap to next section
+      const p = Math.max(0, Math.min(1, scrollTop / window.innerHeight));
 
       // 1. Activate/deactivate WebGL to save battery
       const shouldBeActive = p > ACTIVATE_AT && p < 1.0;
@@ -228,12 +227,19 @@ export const VideoIntro: React.FC<VideoIntroProps> = ({
       if (debugVideo && foregroundVideoRef.current) debugVideo.innerText = foregroundVideoRef.current.readyState.toString();
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+      mainEl.addEventListener("scroll", handleScroll, { passive: true });
+    }
     
     // Call once initially to bind debug parameters and establish initial state
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      if (mainEl) {
+        mainEl.removeEventListener("scroll", handleScroll);
+      }
+    };
   }, [foregroundVideoState, backgroundVideoState]);
 
   // ── Play / pause / mute ────────────────────────────────────────────────────
