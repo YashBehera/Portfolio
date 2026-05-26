@@ -66,8 +66,10 @@
 }
 
 .slideImg {
-  object-fit: cover;
-  object-position: center 20%;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(0.85);
+  transform-origin: center;
 }
 
 .slideOverlayLeft {

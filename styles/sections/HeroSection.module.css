@@ -17,15 +17,15 @@
 .photo {
   position: absolute;
   right: 0;
-  top: 0;
+  bottom: 0;
   height: 100%;
-  width: 55%;
+  width: 50%;
   z-index: 1;
 }
 
 .photoImg {
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: right bottom;
 }
 
 /* ─── Social Sidebar ─────────────────────────────────────── */

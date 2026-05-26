@@ -20,19 +20,18 @@
   "bio": "I am a B.Tech IT student at Vellore Institute of Technology with a passion for full-stack development, AI/Computer Vision, and scalable system design. I specialize in building efficient, production-ready web applications using modern technologies like React, Next.js, Node.js, and Spring Boot.",
   "stats": [
     { "value": "9.5", "label": "CGPA" },
-    { "value": "10+", "label": "Projects" },
-    { "value": "1", "label": "Internships" }
+    { "value": "5+", "label": "Projects" },
+    { "value": "2", "label": "Experiences" }
   ],
   "skills": [
-    "Full Stack Engineer",
-    "Spring Boot",
-    "MERN Stack",
+    "C/C++",
+    "JavaScript",
     "React & Next.js",
-    "C/C++ & Java",
+    "Node.js & Express",
+    "Spring Boot",
+    "MySQL & MongoDB",
     "AI / OpenCV",
-    "Generative AI",
-    "Docker & K8s",
-    "AWS & Cloud"
+    "Docker & AWS"
   ],
   "experience": [
     {
@@ -41,47 +40,76 @@
       "company": "Hindustan Petroleum Corporation Limited",
       "companyShort": "HPCL",
       "type": "Internship",
-      "location": "India",
+      "location": "Hyderabad, India",
       "period": "Jun 2025",
       "periodEnd": "Jul 2025",
       "bullets": [
-        "Architected an automated document verification system utilizing computer vision.",
-        "Increased document processing speed by significantly reducing manual verification time."
+        "Optimized dependency resolution using HashMap/HashSet lookups, reducing algorithm complexity from O(N²) to O(N).",
+        "Automated scalable workflow routing and approval pipelines, reducing manual intervention.",
+        "Implemented hierarchical RBAC to secure data access across organizational levels."
       ],
-      "desc": "Built an automated document verification system using computer vision.",
-      "tech": ["Python", "OpenCV", "AI"]
+      "desc": "Built and automated workflow routing pipelines and implemented secure RBAC systems.",
+      "tech": ["React", "Spring Boot", "MySQL", "Spring Security"]
+    },
+    {
+      "id": 2,
+      "role": "Freelance Front-End Developer",
+      "company": "The House Of Pool",
+      "companyShort": "House Of Pool",
+      "type": "Freelance",
+      "location": "Vellore, India",
+      "period": "Feb 2025",
+      "periodEnd": "Mar 2025",
+      "bullets": [
+        "Automated usage-based billing system, reducing reconciliation time by 80%.",
+        "Built O(N log N) multi-criteria ranking system and managed active/closed sessions in real time.",
+        "Built real-time inventory and sales pipelines utilizing O(1) hash lookups and debouncing.",
+        "Scaled platform to 50+ concurrent sessions with sub-second latency for daily inventory events."
+      ],
+      "desc": "Developed a real-time billing and session management platform with sub-second data synchronization.",
+      "tech": ["React", "JavaScript", "Firebase", "MongoDB"]
     }
   ],
   "projects": [
     {
       "id": 1,
-      "title": "Eventi.com",
-      "subtitle": "Web Application",
-      "type": "Full-Stack",
+      "title": "Lexpal",
+      "subtitle": "AI-Powered LegalTech",
+      "type": "Full-Stack AI",
       "link": "#",
-      "image": "/assets/placeholder-project.jpg",
-      "tech": ["React", "Spring Boot", "MySQL", "Tailwind CSS"],
-      "desc": "A comprehensive event management platform connecting organizers with attendees, built with React and Spring Boot. Features include secure authentication and real-time dashboard analytics."
+      "image": "/assets/lexpal.png",
+      "tech": ["React", "Node.js", "ChromaDB", "OpenAI"],
+      "desc": "A production-grade LegalTech platform featuring real-time AI chat via WebSockets, RAG pipelines with vector search, and LLM routing for grounded responses."
     },
     {
       "id": 2,
-      "title": "Eye for Blinds",
-      "subtitle": "Assistive App",
-      "type": "Mobile/AI",
+      "title": "Recrut",
+      "subtitle": "AI-Native Hiring",
+      "type": "Full-Stack AI",
       "link": "#",
-      "image": "/assets/placeholder-project.jpg",
-      "tech": ["Python", "OpenCV", "Deep Learning", "TTS"],
-      "desc": "An assistive application leveraging computer vision and deep learning to identify objects and read text for visually impaired users, utilizing Text-to-Speech feedback."
+      "image": "/assets/recrut.png",
+      "tech": ["React", "Node.js", "Docker", "Computer Vision"],
+      "desc": "An AI hiring platform with a distributed Node.js code runner, Monaco-based IDE, and scalable YOLO inference throughput for proctoring."
     },
     {
       "id": 3,
-      "title": "Hand Gesture Recognition",
-      "subtitle": "Computer Vision",
-      "type": "AI",
+      "title": "Attendance Engine",
+      "subtitle": "Event-Driven System",
+      "type": "Backend",
       "link": "#",
       "image": "/assets/placeholder-project.jpg",
-      "tech": ["Python", "OpenCV", "MediaPipe"],
-      "desc": "A real-time hand gesture recognition system designed to control digital interfaces effortlessly using MediaPipe."
+      "tech": ["Node.js", "MongoDB", "WebSockets"],
+      "desc": "A real-time event-driven attendance engine with eventually consistent ingestion pipelines and a fault-tolerant WebSocket layer."
+    },
+    {
+      "id": 4,
+      "title": "Eagle View",
+      "subtitle": "Stock Market App",
+      "type": "Cloud-Native App",
+      "link": "#",
+      "image": "/assets/eagleview.png",
+      "tech": ["Kubernetes", "AWS", "RAG Pipeline", "React"],
+      "desc": "A low-latency stock market dashboard built with cloud-native services on AWS, Kubernetes, and RAG pipelines for real-time live stock feeds."
     }
   ],
   "publications": [
@@ -92,6 +120,14 @@
       "year": "2022 - 2026",
       "link": "#",
       "desc": "Current CGPA: 9.5/10. Core Coursework: Data Structures & Algorithms, Database Management Systems, Computer Networks, Operating Systems, Web Development, Object-Oriented Programming."
+    },
+    {
+      "id": 2,
+      "title": "Cinepolis API Security",
+      "platform": "Security Research",
+      "year": "2025",
+      "link": "#",
+      "desc": "Conducted MITM simulations to discover and responsibly disclose a backend validation flaw in the Cinepolis India booking system."
     }
   ],
   "socials": [
