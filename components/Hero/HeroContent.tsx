@@ -13,7 +13,7 @@ interface HeroContentProps {
 export const HeroContent: React.FC<HeroContentProps> = ({
   tagline = "FULL STACK DEVELOPER",
   firstName = "YASH",
-  lastName = "SHARMA",
+  lastName = "BEHERA",
   subtitle = "Building beautiful, performant web experiences",
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);

@@ -16,7 +16,7 @@ const baloo = Baloo_2({
 });
 
 export const metadata: Metadata = {
-  title: "Yash Sharma - Portfolio",
+  title: "Yash Behera - Portfolio",
   description: "Premium cinematic portfolio hero section",
 };
 
